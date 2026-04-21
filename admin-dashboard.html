@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Admin Overview</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/admin-dashboard.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Admin control room overview</h1>
+              <p>Monitor the full emergency network, watch active ambulance movement, and jump into user, ride, and analytics controls.</p>
+            </div>
+            <div class="button-row admin-toolbar">
+              <a class="btn btn-primary" href="admin-users.html">Manage Users</a>
+              <a class="btn btn-secondary" href="admin-rides.html">Manage Rides</a>
+              <a class="btn btn-secondary" href="admin-analytics.html">View Analytics</a>
+              <a class="btn btn-secondary" href="admin-broadcasts.html">Send Broadcast</a>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="admin-overview-stats"></div>
+
+          <div class="panel-grid two">
+            <section class="card map-card">
+              <div class="card-title-row">
+                <div>
+                  <h3>City operations map</h3>
+                  <p class="muted-text">Hospitals, live ambulances, patient pickups, and active routes across the network.</p>
+                </div>
+              </div>
+              <div class="map-frame tall" id="admin-dashboard-map"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Active emergencies</h3>
+                  <p class="section-copy">Open requests, current traffic state, and live command shortcuts.</p>
+                </div>
+              </div>
+              <div id="admin-emergencies" class="request-stack scroll-panel"></div>
+            </section>
+          </div>
+
+          <section class="content-section">
+            <div class="quick-link-grid">
+              <article class="card quick-link-card">
+                <span class="status-badge tone-info">Users</span>
+                <h3>Account and facility control</h3>
+                <p class="muted-text">Create drivers and hospitals, edit profiles, reset access, and remove inactive accounts.</p>
+                <div class="button-row app-note">
+                  <a class="btn btn-primary btn-sm" href="admin-users.html">Open User Controls</a>
+                </div>
+              </article>
+
+              <article class="card quick-link-card">
+                <span class="status-badge tone-warning">Rides</span>
+                <h3>Ride lifecycle command</h3>
+                <p class="muted-text">Change trip status, close or cancel rides, and review completed transfers from one page.</p>
+                <div class="button-row app-note">
+                  <a class="btn btn-primary btn-sm" href="admin-rides.html">Open Ride Controls</a>
+                </div>
+              </article>
+
+              <article class="card quick-link-card">
+                <span class="status-badge tone-success">Analytics</span>
+                <h3>System performance view</h3>
+                <p class="muted-text">Track SOS usage, fleet readiness, bed occupancy, and dispatch outcomes.</p>
+                <div class="button-row app-note">
+                  <a class="btn btn-primary btn-sm" href="admin-analytics.html">Open Analytics</a>
+                </div>
+              </article>
+
+              <article class="card quick-link-card">
+                <span class="status-badge tone-danger">Broadcasts</span>
+                <h3>Send platform-wide alerts</h3>
+                <p class="muted-text">Push custom platform messages to all users in-app, and to subscribed OneSignal devices when configured.</p>
+                <div class="button-row app-note">
+                  <a class="btn btn-primary btn-sm" href="admin-broadcasts.html">Open Broadcasts</a>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

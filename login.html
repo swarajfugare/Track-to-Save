@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Login & Register</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/auth-page.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container auth-shell">
+          <div class="auth-layout">
+            <aside class="auth-side">
+              <span class="eyebrow">Secure emergency access</span>
+              <h1>Sign in to your role-specific workspace.</h1>
+              <p>Patients, hospitals, drivers, and administrators all share the same live operating picture while using tailored dashboards.</p>
+              <div class="hero-points">
+                <div class="hero-point">
+                  <span class="point-icon">+</span>
+                  <div>
+                    <strong>Patient</strong>
+                    <p>Book ambulances, view ETAs, and share tracking IDs.</p>
+                  </div>
+                </div>
+                <div class="hero-point">
+                  <span class="point-icon">D</span>
+                  <div>
+                    <strong>Driver</strong>
+                    <p>Receive auto-assigned requests and start live location updates.</p>
+                  </div>
+                </div>
+                <div class="hero-point">
+                  <span class="point-icon">H</span>
+                  <div>
+                    <strong>Hospital</strong>
+                    <p>Coordinate bed readiness, incoming ambulances, and emergency preparation.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="info-banner app-note">
+                <div class="icon-circle">i</div>
+                <div>
+                  <strong>Secure project access</strong>
+                  <p>Use your registered account credentials. New patient, driver, and hospital accounts can be created below for onboarding.</p>
+                </div>
+              </div>
+              <div class="hero-points app-note">
+                <div class="hero-point">
+                  <span class="point-icon">A</span>
+                  <div>
+                    <strong>Control room access</strong>
+                    <p>Administrator accounts are provisioned internally and sign in from the same secure portal.</p>
+                  </div>
+                </div>
+                <div class="hero-point">
+                  <span class="point-icon">L</span>
+                  <div>
+                    <strong>Live data</strong>
+                    <p>Authentication and trip updates are stored securely and synced across the system.</p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <section class="card auth-card">
+              <div class="tab-switch" role="tablist" aria-label="Authentication views">
+                <button type="button" class="tab-button active" data-auth-tab="login">Login</button>
+                <button type="button" class="tab-button" data-auth-tab="register">Register</button>
+              </div>
+
+              <div class="tab-panel" data-auth-panel="login">
+                <div class="section-head">
+                  <div>
+                    <h2>Welcome back</h2>
+                    <p>Use your email and password. The dashboard opens automatically based on your role.</p>
+                  </div>
+                </div>
+                <form id="login-form" class="form-grid">
+                  <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input id="login-email" name="email" type="email" placeholder="you@example.com" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" placeholder="••••••••" required />
+                  </div>
+                  <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+                </form>
+                <p class="app-note"><a href="forgot-password.html">Forgot password?</a></p>
+              </div>
+
+              <div class="tab-panel" data-auth-panel="register" hidden>
+                <div class="section-head">
+                  <div>
+                    <h2>Create an account</h2>
+                    <p>Create a live account for patients, drivers, or hospitals.</p>
+                  </div>
+                </div>
+                <form id="register-form" class="form-grid">
+                  <div class="form-group">
+                    <label for="register-role">Role</label>
+                    <select id="register-role" name="role" required>
+                      <option value="patient">Patient</option>
+                      <option value="driver">Driver</option>
+                      <option value="hospital">Hospital</option>
+                    </select>
+                  </div>
+
+                  <section data-role-panel="patient" class="forms-grid">
+                    <div class="form-grid two">
+                      <div class="form-group">
+                        <label for="patient-name">Name</label>
+                        <input id="patient-name" name="name" type="text" placeholder="Full name" />
+                      </div>
+                      <div class="form-group">
+                        <label for="patient-phone">Phone Number</label>
+                        <input id="patient-phone" name="phone" type="tel" placeholder="+91 98..." />
+                      </div>
+                    </div>
+                    <div class="form-grid two">
+                      <div class="form-group">
+                        <label for="patient-email">Email</label>
+                        <input id="patient-email" name="email" type="email" placeholder="patient@example.com" />
+                      </div>
+                      <div class="form-group">
+                        <label for="patient-password">Password</label>
+                        <input id="patient-password" name="password" type="password" placeholder="Create password" />
+                      </div>
+                    </div>
+                  </section>
+
+                  <section data-role-panel="driver" class="forms-grid hidden">
+                    <div class="form-grid two">
+                      <div class="form-group">
+                        <label for="driver-name">Driver Name</label>
+                        <input id="driver-name" name="driverName" type="text" placeholder="Driver name" />
+                      </div>
+                      <div class="form-group">
+                        <label for="driver-phone">Phone Number</label>
+                        <input id="driver-phone" name="phone" type="tel" placeholder="+91 98..." />
+                      </div>
+                    </div>
+                    <div class="form-grid two">
+                      <div class="form-group">
+                        <label for="driver-email">Email</label>
+                        <input id="driver-email" name="email" type="email" placeholder="driver@example.com" />
+                      </div>
+                      <div class="form-group">
+                        <label for="driver-password">Password</label>
+                        <input id="driver-password" name="password" type="password" placeholder="Create password" />
+                      </div>
+                    </div>
+                    <div class="form-grid two">
+                      <div class="form-group">
+                        <label for="ambulance-number">Ambulance Number</label>
+                        <input id="ambulance-number" name="ambulanceNumber" type="text" placeholder="MH 01 AB 1234" />
+                      </div>
+                      <div class="form-group">
+                        <label for="license-number">License Number</label>
+                        <input id="license-number" name="licenseNumber" type="text" placeholder="License / permit" />
+                      </div>
+                    </div>
+                    <div class="form-grid two">
+                      <div class="form-group">
+                        <label for="driver-location-label">Driver City / Area</label>
+                        <input id="driver-location-label" name="locationLabel" type="text" placeholder="Pandharpur, Maharashtra" data-coordinates="#driver-location" />
+                        <input id="driver-location" name="currentLocation" type="hidden" />
+                        <p class="field-hint">Enter a city or area name, or use device GPS if you are already at the ambulance bay.</p>
+                      </div>
+                      <div class="form-group">
+                        <label for="driver-hospital">Hospital Affiliation</label>
+                        <input id="driver-hospital" name="hospitalAffiliation" type="text" placeholder="Affiliated hospital name" />
+                        <div class="button-row">
+                          <button class="btn btn-ghost btn-sm" type="button" data-find-location data-target="#driver-location-label" data-coordinates="#driver-location">Find City</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-capture-location data-target="#driver-location-label" data-coordinates="#driver-location">Use Current GPS</button>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section data-role-panel="hospital" class="forms-grid hidden">
+                    <div class="form-grid two">
+                      <div class="form-group">
+                        <label for="hospital-name">Hospital Name</label>
+                        <input id="hospital-name" name="hospitalName" type="text" placeholder="Hospital name" />
+                      </div>
+                      <div class="form-group">
+                        <label for="hospital-address">Address</label>
+                        <input id="hospital-address" name="address" type="text" placeholder="Street, city" />
+                      </div>
+                    </div>
+                    <div class="form-grid three">
+                      <div class="form-group">
+                        <label for="hospital-emergency-contact">Emergency Contact</label>
+                        <input id="hospital-emergency-contact" name="emergencyContactNumber" type="tel" placeholder="+91 98..." />
+                      </div>
+                      <div class="form-group">
+                        <label for="hospital-ambulances">Number of Ambulances</label>
+                        <input id="hospital-ambulances" name="ambulanceCount" type="number" min="0" placeholder="0" />
+                      </div>
+                      <div class="form-group">
+                        <label for="hospital-beds">Available Beds</label>
+                        <input id="hospital-beds" name="availableBeds" type="number" min="0" placeholder="0" />
+                      </div>
+                    </div>
+                    <div class="form-grid three">
+                      <div class="form-group">
+                        <label for="hospital-icu-beds">ICU Beds</label>
+                        <input id="hospital-icu-beds" name="icuBeds" type="number" min="0" placeholder="0" />
+                      </div>
+                      <div class="form-group">
+                        <label for="hospital-specialties">Specialties</label>
+                        <input id="hospital-specialties" name="specialties" type="text" placeholder="Cardiac, Trauma, Stroke" />
+                      </div>
+                      <div class="form-group">
+                        <label for="hospital-email">Email</label>
+                        <input id="hospital-email" name="email" type="email" placeholder="hospital@example.com" />
+                      </div>
+                      <div class="form-group">
+                        <label for="hospital-password">Password</label>
+                        <input id="hospital-password" name="password" type="password" placeholder="Create password" />
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="hospital-location-label">Hospital City / Area</label>
+                      <input id="hospital-location-label" name="locationLabel" type="text" placeholder="Pandharpur, Maharashtra" data-coordinates="#hospital-location" />
+                      <input id="hospital-location" name="currentLocation" type="hidden" />
+                      <div class="button-row">
+                        <button class="btn btn-ghost btn-sm" type="button" data-find-location data-target="#hospital-location-label" data-coordinates="#hospital-location">Find City</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-capture-location data-target="#hospital-location-label" data-coordinates="#hospital-location">Use Current GPS</button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

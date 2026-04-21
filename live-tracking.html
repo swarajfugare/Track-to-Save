@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Live Tracking</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/live-tracking.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Live ambulance tracking</h1>
+              <p>Watch the ambulance position, route, traffic simulation, and arrival progress in real time.</p>
+            </div>
+            <div class="button-row">
+              <a class="btn btn-secondary" href="tracking-id.html">Track by ID</a>
+            </div>
+          </div>
+
+          <div class="panel-grid two">
+            <section class="card card-accent" id="tracking-summary"></section>
+            <section class="card map-card">
+              <div class="card-title-row">
+                <div>
+                  <h3>Tracking map</h3>
+                  <p class="muted-text">Ambulance marker, patient pickup location, and smart route visualization.</p>
+                </div>
+              </div>
+              <div class="map-frame tall" id="live-tracking-map"></div>
+            </section>
+          </div>
+
+          <div class="panel-grid two content-section">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Trip timeline</h3>
+                  <p class="section-copy">Dispatch, driver acceptance, hospital preparation, and final arrival status.</p>
+                </div>
+              </div>
+              <div class="timeline" id="tracking-timeline"></div>
+            </section>
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Shareable emergency details</h3>
+                  <p class="section-copy">Use the tracking ID page or direct tracking link to keep relatives updated.</p>
+                </div>
+              </div>
+              <div id="tracking-share-panel" class="content-flow"></div>
+            </section>
+          </div>
+
+          <section class="content-section card">
+            <div class="section-head">
+              <div>
+                <h3>Family alert feed</h3>
+                <p class="section-copy">Tracking updates generated for this emergency ride and share flow.</p>
+              </div>
+            </div>
+            <div id="tracking-family-updates" class="request-stack"></div>
+          </section>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

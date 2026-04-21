@@ -1,0 +1,123 @@
+Track2Save Firebase Seed Data
+=============================
+
+Use this file as the sample data source instead of showing sample accounts inside the UI.
+
+1. Suggested initial accounts for Firebase Authentication
+
+Admin
+email: admin@track2save.com
+password: Admin@12345
+
+Patient
+email: patient@track2save.com
+password: Patient@12345
+
+Driver
+email: driver@track2save.com
+password: Driver@12345
+
+Hospital
+email: hospital@track2save.com
+password: Hospital@12345
+
+2. Suggested Firestore documents
+
+Collection: users
+
+Document ID: <admin-auth-uid>
+{
+  "uid": "<admin-auth-uid>",
+  "role": "admin",
+  "name": "Track2Save Control Room",
+  "email": "admin@track2save.com",
+  "phone": "+91 90000 00001",
+  "createdAt": "2026-03-13T00:00:00.000Z",
+  "updatedAt": "2026-03-13T00:00:00.000Z"
+}
+
+Document ID: <patient-auth-uid>
+{
+  "uid": "<patient-auth-uid>",
+  "role": "patient",
+  "name": "Ananya Patel",
+  "email": "patient@track2save.com",
+  "phone": "+91 98765 43210",
+  "age": "29",
+  "bloodGroup": "B+",
+  "allergies": "Penicillin",
+  "emergencyContact": "+91 99887 76655",
+  "createdAt": "2026-03-13T00:00:00.000Z",
+  "updatedAt": "2026-03-13T00:00:00.000Z"
+}
+
+Document ID: <driver-auth-uid>
+{
+  "uid": "<driver-auth-uid>",
+  "role": "driver",
+  "name": "Rohit Nair",
+  "email": "driver@track2save.com",
+  "phone": "+91 98111 22334",
+  "ambulanceNumber": "MH 01 AB 2044",
+  "licenseNumber": "DL-AMB-8841",
+  "hospitalAffiliation": "Pandharpur Lifeline Hospital",
+  "status": "available",
+  "location": { "lat": 17.6818, "lng": 75.3226 },
+  "locationAccuracy": 18,
+  "locationSource": "gps",
+  "createdAt": "2026-03-13T00:00:00.000Z",
+  "updatedAt": "2026-03-13T00:00:00.000Z",
+  "lastLocationUpdate": "2026-03-13T00:00:00.000Z"
+}
+
+Document ID: <hospital-auth-uid>
+{
+  "uid": "<hospital-auth-uid>",
+  "role": "hospital",
+  "name": "Pandharpur Lifeline Hospital",
+  "email": "hospital@track2save.com",
+  "phone": "+91 99880 40001",
+  "address": "Station Road, Pandharpur",
+  "emergencyContactNumber": "+91 99880 40001",
+  "ambulanceCount": 6,
+  "availableBeds": 12,
+  "icuBeds": 4,
+  "location": { "lat": 17.6775, "lng": 75.3268 },
+  "createdAt": "2026-03-13T00:00:00.000Z",
+  "updatedAt": "2026-03-13T00:00:00.000Z"
+}
+
+Collection: emergencies
+
+Document ID: emergency-10001
+{
+  "id": "emergency-10001",
+  "trackingId": "10001",
+  "patientId": "<patient-auth-uid>",
+  "patientName": "Ananya Patel",
+  "patientPhone": "+91 98765 43210",
+  "patientLocation": { "lat": 17.6761, "lng": 75.3279 },
+  "patientLocationAccuracy": 22,
+  "patientLocationSource": "gps",
+  "driverId": "<driver-auth-uid>",
+  "driverName": "Rohit Nair",
+  "driverPhone": "+91 98111 22334",
+  "ambulanceNumber": "MH 01 AB 2044",
+  "hospitalId": "<hospital-auth-uid>",
+  "hospitalName": "Pandharpur Lifeline Hospital",
+  "status": "en_route",
+  "patientDetails": {
+    "age": "29",
+    "bloodGroup": "B+",
+    "condition": "Chest pain",
+    "notes": "Needs urgent cardiology review"
+  },
+  "routePath": [],
+  "trafficLevel": "moderate",
+  "distanceKm": 1.8,
+  "etaMinutes": 7,
+  "bedPrepared": false,
+  "autoAssigned": true,
+  "createdAt": "2026-03-13T00:00:00.000Z",
+  "updatedAt": "2026-03-13T00:00:00.000Z"
+}

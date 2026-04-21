@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Admin Broadcasts</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script type="module" src="assets/js/pages/admin-broadcasts.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Admin broadcast center</h1>
+              <p>Send custom platform-wide notifications to all users, keep a send history, and trigger web push for subscribed devices when configured.</p>
+            </div>
+            <div class="button-row admin-toolbar">
+              <a class="btn btn-secondary" href="admin-dashboard.html">Overview</a>
+              <a class="btn btn-secondary" href="admin-users.html">Users</a>
+              <a class="btn btn-secondary" href="admin-rides.html">Rides</a>
+              <a class="btn btn-secondary" href="admin-analytics.html">Analytics</a>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="admin-broadcast-stats"></div>
+
+          <div class="panel-grid two">
+            <section class="card card-accent">
+              <div class="section-head">
+                <div>
+                  <h3>Send custom notification</h3>
+                  <p class="section-copy">This sends in-app alerts to all platform users. OneSignal push also sends to subscribed browser and Android devices if secure push sending is configured.</p>
+                </div>
+              </div>
+              <div class="info-banner">
+                <div class="icon-circle">i</div>
+                <div>
+                  <strong>Push delivery note</strong>
+                  <p>Your Android app must use the same OneSignal App ID for mobile push to arrive there. Web subscription works in this project, but push sending to all devices must be done from OneSignal Dashboard or a secure backend sender.</p>
+                </div>
+              </div>
+              <form id="admin-broadcast-form" class="content-flow">
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="broadcast-title">Title</label>
+                    <input id="broadcast-title" name="title" type="text" maxlength="80" placeholder="Emergency platform update" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="broadcast-priority">Priority</label>
+                    <select id="broadcast-priority" name="priority">
+                      <option value="normal">Normal</option>
+                      <option value="high" selected>High</option>
+                      <option value="critical">Critical</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="broadcast-message">Message</label>
+                  <textarea id="broadcast-message" name="message" rows="5" maxlength="240" placeholder="Write the message that all users should receive." required></textarea>
+                </div>
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="broadcast-cta-url">CTA URL</label>
+                    <input id="broadcast-cta-url" name="ctaUrl" type="text" placeholder="live-tracking.html or https://..." />
+                  </div>
+                  <div class="form-group">
+                    <label class="modal-check form-check">
+                      <input id="broadcast-send-push" name="sendPush" type="checkbox" checked />
+                      <span>
+                        <strong>Also send OneSignal push</strong>
+                        <small>Push works for subscribed devices when the secure send key is configured.</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button class="btn btn-primary" type="submit">Send Broadcast</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Recent broadcast history</h3>
+                  <p class="section-copy">Review sent title, audience size, and push send status.</p>
+                </div>
+              </div>
+              <div id="admin-broadcast-history" class="request-stack scroll-panel"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

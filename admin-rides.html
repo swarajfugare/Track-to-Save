@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Admin Rides</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/admin-rides.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Admin ride controls</h1>
+              <p>Review every emergency ride, update status, close transfers, cancel trips, and inspect completed history.</p>
+            </div>
+            <div class="button-row admin-toolbar">
+              <a class="btn btn-secondary" href="admin-dashboard.html">Overview</a>
+              <a class="btn btn-secondary" href="admin-users.html">Users</a>
+              <a class="btn btn-secondary" href="admin-analytics.html">Analytics</a>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="admin-ride-stats"></div>
+
+          <div class="panel-grid two">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Ride queue</h3>
+                  <p class="section-copy">Open emergencies appear here first, but you can review any ride from the history table below.</p>
+                </div>
+              </div>
+              <div id="admin-active-rides" class="request-stack scroll-panel"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Ride command panel</h3>
+                  <p class="section-copy">Select a ride to update status, close it, or cancel it from admin control.</p>
+                </div>
+              </div>
+              <div id="admin-ride-empty" class="empty-state compact">
+                <h3>Select a ride</h3>
+                <p>Ride details and admin status controls will appear here.</p>
+              </div>
+              <div id="admin-ride-details" class="content-flow hidden"></div>
+              <form id="admin-ride-form" class="form-grid hidden">
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-ride-status">Ride Status</label>
+                    <select id="admin-ride-status" name="status">
+                      <option value="assigned">Assigned</option>
+                      <option value="en_route">En Route</option>
+                      <option value="arrived">Arrived</option>
+                      <option value="completed">Completed</option>
+                      <option value="cancelled">Cancelled</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-ride-note">Admin Note</label>
+                    <input id="admin-ride-note" name="note" type="text" placeholder="Optional note for the override or cancellation" />
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button class="btn btn-primary" type="submit">Update Ride Status</button>
+                  <button class="btn btn-secondary" id="admin-ride-complete" type="button">Close Ride</button>
+                  <button class="btn btn-danger" id="admin-ride-cancel" type="button">Cancel Ride</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="panel-grid two content-section">
+            <section class="card map-card">
+              <div class="card-title-row">
+                <div>
+                  <h3>Selected ride map</h3>
+                  <p class="muted-text">Track the patient, ambulance, hospital, and route for the currently selected ride.</p>
+                </div>
+              </div>
+              <div class="map-frame tall" id="admin-rides-map"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Ride history</h3>
+                  <p class="section-copy">Completed and cancelled rides remain available for review and audit.</p>
+                </div>
+              </div>
+              <div class="table-shell table-shell-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Tracking ID</th>
+                      <th>Patient</th>
+                      <th>Status</th>
+                      <th>Updated</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-ride-history-table"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

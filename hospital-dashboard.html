@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Hospital Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/hospital-dashboard.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Hospital readiness dashboard</h1>
+              <p>Receive patient alerts, monitor incoming ambulances, and prepare emergency beds before arrival.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="hospital-stats"></div>
+
+          <div class="panel-grid two">
+            <section class="card card-accent">
+              <div class="section-head">
+                <div>
+                  <h3>Incoming patient alerts</h3>
+                  <p class="section-copy">Emergency notifications for ambulances routed to your facility.</p>
+                </div>
+              </div>
+              <div id="hospital-alerts" class="request-stack"></div>
+            </section>
+            <section class="card map-card">
+              <div class="card-title-row">
+                <div>
+                  <h3>Incoming ambulance view</h3>
+                  <p class="muted-text">Track patient pickup and ambulance approach to the hospital.</p>
+                </div>
+              </div>
+              <div class="map-frame tall" id="hospital-dashboard-map"></div>
+            </section>
+          </div>
+
+          <section class="content-section card">
+            <div class="section-head">
+              <div>
+                <h3>Bed and arrival coordination</h3>
+                <p class="section-copy">Driver details, patient condition notes, and bed readiness are surfaced here.</p>
+              </div>
+            </div>
+            <div id="hospital-arrivals" class="request-stack"></div>
+          </section>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

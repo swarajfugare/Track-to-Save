@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Emergency Tracking ID</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/tracking-id.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container auth-shell">
+          <div class="panel-grid two">
+            <section class="card card-accent">
+              <span class="eyebrow">Family access</span>
+              <h1>Track an ambulance using the 5-digit emergency ID.</h1>
+              <p>Patients can share the ID with family members, who can then open live tracking without signing in.</p>
+              <form id="tracking-id-form" class="form-grid app-note">
+                <div class="form-group">
+                  <label for="tracking-id-input">Emergency Tracking ID</label>
+                  <input id="tracking-id-input" name="trackingId" type="text" inputmode="numeric" maxlength="5" placeholder="Enter 5-digit ID" required />
+                </div>
+                <button class="btn btn-primary" type="submit">Open Live Tracking</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Your latest tracking ID</h3>
+                  <p class="section-copy">If you are signed in as a patient, your active emergency tracking details appear here.</p>
+                </div>
+              </div>
+              <div id="tracking-id-current" class="content-flow"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

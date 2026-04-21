@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Smart Ambulance Tracking System</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/home.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container hero hero-home">
+          <article class="hero-copy">
+            <span class="eyebrow">City emergency command network</span>
+            <h1 class="display-title">Ambulance dispatch, hospital readiness, and family tracking in one fast response flow.</h1>
+            <p>
+              Track2Save helps patients request help quickly, drivers receive the nearest mission, hospitals prepare before arrival, and administrators monitor the entire response picture live.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="login.html">Open Platform</a>
+              <a class="btn btn-secondary" href="tracking-id.html">Track Ambulance</a>
+            </div>
+            <div class="hero-points">
+              <div class="hero-point">
+                <span class="point-icon">P</span>
+                <div>
+                  <strong>Patient-first booking</strong>
+                  <p class="muted-text">Capture a precise pickup point, confirm the emergency, and generate a shareable 5-digit tracking ID.</p>
+                </div>
+              </div>
+              <div class="hero-point">
+                <span class="point-icon">D</span>
+                <div>
+                  <strong>Nearest ambulance dispatch</strong>
+                  <p class="muted-text">The closest available driver is matched automatically and guided with live route updates.</p>
+                </div>
+              </div>
+              <div class="hero-point">
+                <span class="point-icon">H</span>
+                <div>
+                  <strong>Hospital preparation</strong>
+                  <p class="muted-text">Incoming patient notes, ETA, and bed-readiness actions reach the receiving hospital immediately.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="hero-visual hero-command">
+            <div class="radar-grid"></div>
+            <div class="hero-stack">
+              <div class="command-top-strip">
+                <div class="command-chip command-chip-danger">
+                  <span class="command-chip-dot"></span>
+                  Priority Route
+                </div>
+                <div class="command-chip">Signal Clearance</div>
+                <div class="command-chip">Hospital Bay Ready</div>
+              </div>
+
+              <div class="command-board">
+                <div class="command-board-head">
+                  <div>
+                    <span class="status-badge tone-danger">Emergency Live</span>
+                    <h3>Response Board</h3>
+                  </div>
+                  <strong>04:22</strong>
+                </div>
+                <div class="command-route">
+                  <div class="route-stop route-patient">Patient</div>
+                  <div class="route-line"></div>
+                  <div class="route-stop route-driver">Ambulance</div>
+                  <div class="route-line"></div>
+                  <div class="route-stop route-hospital">Hospital</div>
+                </div>
+                <div class="command-grid">
+                  <div class="signal-card">
+                    <span>Tracking ID</span>
+                    <strong>28417</strong>
+                  </div>
+                  <div class="signal-card">
+                    <span>ETA</span>
+                    <strong>7 min</strong>
+                  </div>
+                  <div class="signal-card">
+                    <span>Traffic</span>
+                    <strong>Moderate</strong>
+                  </div>
+                  <div class="signal-card">
+                    <span>Bed Status</span>
+                    <strong>Prepared</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dispatch-lane">
+                <div class="dispatch-lane-head">
+                  <div>
+                    <span class="mini-pill tone-info">Coordination rail</span>
+                    <h3>Road clearance actions</h3>
+                  </div>
+                  <strong>Auto-sync</strong>
+                </div>
+                <div class="dispatch-lane-grid">
+                  <div class="lane-card lane-card-police">
+                    <span>Police Desk</span>
+                    <strong>Standby Alert</strong>
+                  </div>
+                  <div class="lane-card lane-card-traffic">
+                    <span>Traffic Signals</span>
+                    <strong>Green Wave</strong>
+                  </div>
+                  <div class="lane-card lane-card-hospital">
+                    <span>Emergency Bay</span>
+                    <strong>Ready to Receive</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-mini-grid">
+                <div class="metric-card">
+                  <strong>4 Roles</strong>
+                  <p class="muted-text">Patient, driver, hospital, and admin workspaces.</p>
+                </div>
+                <div class="metric-card">
+                  <strong>5 sec</strong>
+                  <p class="muted-text">Frequent driver position refresh cycle.</p>
+                </div>
+                <div class="metric-card">
+                  <strong>24x7</strong>
+                  <p class="muted-text">Continuous visibility for emergency response teams.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="container content-section">
+          <div class="landing-ribbon">
+            <div>
+              <span class="mini-pill tone-danger">Critical dispatch loop</span>
+              <h2>From request to arrival without losing time between teams.</h2>
+            </div>
+            <p class="section-copy">
+              The workflow is built to reduce response friction: request, assign, navigate, prepare, track, and complete.
+            </p>
+          </div>
+          <div class="response-grid">
+            <article class="response-card">
+              <span class="timeline-badge tone-danger">01</span>
+              <h3>Emergency request</h3>
+              <p>The patient confirms the booking and locks the pickup location with GPS or a corrected map pin.</p>
+            </article>
+            <article class="response-card">
+              <span class="timeline-badge tone-info">02</span>
+              <h3>Auto assignment</h3>
+              <p>The nearest available ambulance is identified and the request appears in the driver mission console.</p>
+            </article>
+            <article class="response-card">
+              <span class="timeline-badge tone-warning">03</span>
+              <h3>Route and readiness</h3>
+              <p>Live route guidance updates while the receiving hospital gets the patient alert and bed action prompt.</p>
+            </article>
+            <article class="response-card">
+              <span class="timeline-badge tone-success">04</span>
+              <h3>Family tracking</h3>
+              <p>A unique emergency ID lets relatives follow the ambulance movement and status without account friction.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="container content-section">
+          <div class="section-head">
+            <div>
+              <h2>Built for every emergency stakeholder</h2>
+              <p class="section-copy">Each role sees only the controls and context needed for a faster response.</p>
+            </div>
+          </div>
+          <div class="role-showcase">
+            <article class="role-panel role-patient">
+              <span class="status-badge tone-danger">Patient</span>
+              <h3>Request help in seconds</h3>
+              <p>Capture your pickup point, submit patient notes, and keep family updated from one simple flow.</p>
+            </article>
+            <article class="role-panel role-driver">
+              <span class="status-badge tone-info">Driver</span>
+              <h3>Drive with live mission context</h3>
+              <p>Receive the nearest assignment, update your vehicle status, and open direct navigation to the pickup point.</p>
+            </article>
+            <article class="role-panel role-hospital">
+              <span class="status-badge tone-success">Hospital</span>
+              <h3>Prepare before arrival</h3>
+              <p>Review incoming patient details, ambulance ETA, and bed preparation actions before the patient reaches the gate.</p>
+            </article>
+            <article class="role-panel role-admin">
+              <span class="status-badge tone-warning">Admin</span>
+              <h3>Supervise the full operation</h3>
+              <p>Monitor fleet movement, active emergencies, completed trips, drivers, and hospitals from a single command view.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="container content-section">
+          <div class="panel-grid two">
+            <article class="card situation-card">
+              <div class="section-head">
+                <div>
+                  <h3>What the patient sees</h3>
+                  <p class="section-copy">Clarity during urgent situations matters as much as speed.</p>
+                </div>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <span class="timeline-badge tone-danger">Location</span>
+                  <div class="timeline-copy">Set the exact pickup point with GPS or by tapping the map.</div>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-badge tone-info">ETA</span>
+                  <div class="timeline-copy">Watch the ambulance move live and see arrival estimates update.</div>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-badge tone-success">Share</span>
+                  <div class="timeline-copy">Send the emergency tracking ID to relatives for live trip visibility.</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card situation-card card-accent">
+              <div class="section-head">
+                <div>
+                  <h3>What the response team sees</h3>
+                  <p class="section-copy">Operational context stays synchronized across ambulance, hospital, and control room.</p>
+                </div>
+              </div>
+              <div class="impact-row">
+                <div class="impact-tile">
+                  <strong>Driver live position</strong>
+                  <span>Updated route context and vehicle status</span>
+                </div>
+                <div class="impact-tile">
+                  <strong>Hospital alert</strong>
+                  <span>Incoming patient notes and bed preparation workflow</span>
+                </div>
+                <div class="impact-tile">
+                  <strong>Trip oversight</strong>
+                  <span>System-wide emergency monitoring for administrators</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Driver Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/driver-dashboard.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Driver dispatch console</h1>
+              <p>Your nearest request is auto-assigned, GPS-first live updates publish continuously, and route guidance refreshes every five seconds.</p>
+            </div>
+            <div class="button-row">
+              <label class="form-group">
+                <span>Status</span>
+                <select id="driver-status-select">
+                  <option value="available">Available</option>
+                  <option value="on_trip">On Trip</option>
+                  <option value="offline">Offline</option>
+                  <option value="emergency_mode">Emergency Mode</option>
+                </select>
+              </label>
+              <button class="btn btn-secondary" id="driver-status-save" type="button">Update Status</button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="driver-stats"></div>
+
+          <div class="panel-grid two">
+            <section class="card card-accent" id="driver-active-assignment"></section>
+            <section class="card map-card">
+              <div class="card-title-row">
+                <div>
+                  <h3>Route map</h3>
+                  <p class="muted-text">Patient marker, ambulance marker, and the latest traffic-aware road route.</p>
+                </div>
+              </div>
+              <div class="map-frame tall" id="driver-dashboard-map"></div>
+            </section>
+          </div>
+
+          <div class="panel-grid two content-section">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Active request stream</h3>
+                  <p class="section-copy">Requests assigned to you appear automatically.</p>
+                </div>
+              </div>
+              <div id="driver-request-stream" class="request-stack"></div>
+            </section>
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Navigation tools</h3>
+                  <p class="section-copy">Use GPS capture, route guidance, and completion controls from one panel.</p>
+                </div>
+              </div>
+              <div class="content-flow" id="driver-route-tools"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

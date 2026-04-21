@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Admin Users</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/admin-users.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Admin user and facility controls</h1>
+              <p>Create new operational accounts, update any user profile, and remove inactive platform records from one control page.</p>
+            </div>
+            <div class="button-row admin-toolbar">
+              <a class="btn btn-secondary" href="admin-dashboard.html">Overview</a>
+              <a class="btn btn-secondary" href="admin-rides.html">Ride Controls</a>
+              <a class="btn btn-secondary" href="admin-analytics.html">Analytics</a>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="admin-user-stats"></div>
+
+          <div class="panel-grid two">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Create driver account</h3>
+                  <p class="section-copy">Provision new ambulance staff and connect them with the correct hospital network.</p>
+                </div>
+              </div>
+              <form id="admin-driver-form" class="form-grid">
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-driver-name">Driver Name</label>
+                    <input id="admin-driver-name" name="driverName" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-driver-phone">Phone Number</label>
+                    <input id="admin-driver-phone" name="phone" type="tel" required />
+                  </div>
+                </div>
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-driver-email">Email</label>
+                    <input id="admin-driver-email" name="email" type="email" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-driver-password">Password</label>
+                    <input id="admin-driver-password" name="password" type="password" required />
+                  </div>
+                </div>
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-ambulance-number">Ambulance Number</label>
+                    <input id="admin-ambulance-number" name="ambulanceNumber" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-license-number">License Number</label>
+                    <input id="admin-license-number" name="licenseNumber" type="text" required />
+                  </div>
+                </div>
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-driver-location-label">Driver City / Area</label>
+                    <input id="admin-driver-location-label" name="locationLabel" type="text" placeholder="Pandharpur, Maharashtra" data-coordinates="#admin-driver-location" />
+                    <input id="admin-driver-location" name="currentLocation" type="hidden" />
+                    <p class="field-hint">Optional if the affiliated hospital already has a saved live/base location.</p>
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-driver-hospital">Hospital Affiliation</label>
+                    <input id="admin-driver-hospital" name="hospitalAffiliation" type="text" required />
+                    <div class="button-row">
+                      <button class="btn btn-ghost btn-sm" type="button" data-find-location data-target="#admin-driver-location-label" data-coordinates="#admin-driver-location">Find City</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-capture-location data-target="#admin-driver-location-label" data-coordinates="#admin-driver-location">Use Current GPS</button>
+                    </div>
+                  </div>
+                </div>
+                <button class="btn btn-primary" type="submit">Create Driver</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Add hospital</h3>
+                  <p class="section-copy">Register hospitals with bed capacity, live location, and emergency contacts.</p>
+                </div>
+              </div>
+              <form id="admin-hospital-form" class="form-grid">
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-hospital-name">Hospital Name</label>
+                    <input id="admin-hospital-name" name="hospitalName" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-hospital-address">Address</label>
+                    <input id="admin-hospital-address" name="address" type="text" required />
+                  </div>
+                </div>
+                <div class="form-grid three">
+                  <div class="form-group">
+                    <label for="admin-hospital-contact">Emergency Contact</label>
+                    <input id="admin-hospital-contact" name="emergencyContactNumber" type="tel" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-hospital-ambulances">Ambulances</label>
+                    <input id="admin-hospital-ambulances" name="ambulanceCount" type="number" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-hospital-beds">Available Beds</label>
+                    <input id="admin-hospital-beds" name="availableBeds" type="number" min="0" required />
+                  </div>
+                </div>
+                <div class="form-grid three">
+                  <div class="form-group">
+                    <label for="admin-hospital-icu">ICU Beds</label>
+                    <input id="admin-hospital-icu" name="icuBeds" type="number" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-hospital-specialties">Specialties</label>
+                    <input id="admin-hospital-specialties" name="specialties" type="text" placeholder="Cardiac, Trauma, Stroke" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-hospital-email">Email</label>
+                    <input id="admin-hospital-email" name="email" type="email" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-hospital-password">Password</label>
+                    <input id="admin-hospital-password" name="password" type="password" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="admin-hospital-location-label">Hospital City / Area</label>
+                  <input id="admin-hospital-location-label" name="locationLabel" type="text" placeholder="Pandharpur, Maharashtra" data-coordinates="#admin-hospital-location" required />
+                  <input id="admin-hospital-location" name="currentLocation" type="hidden" />
+                  <div class="button-row">
+                    <button class="btn btn-ghost btn-sm" type="button" data-find-location data-target="#admin-hospital-location-label" data-coordinates="#admin-hospital-location">Find City</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-capture-location data-target="#admin-hospital-location-label" data-coordinates="#admin-hospital-location">Use Current GPS</button>
+                  </div>
+                </div>
+                <button class="btn btn-primary" type="submit">Create Hospital</button>
+              </form>
+            </section>
+          </div>
+
+          <div class="panel-grid two content-section">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Platform users</h3>
+                  <p class="section-copy">Manage patients, drivers, hospitals, and administrators with direct edit, locate, and remove controls.</p>
+                </div>
+              </div>
+              <div class="table-shell table-shell-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Role</th>
+                      <th>Email</th>
+                      <th>Status / Beds</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-table"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Edit user record</h3>
+                  <p class="section-copy">Update operational data, recover access, and remove inactive accounts safely.</p>
+                </div>
+              </div>
+              <div id="admin-user-editor-empty" class="empty-state compact">
+                <h3>Select a user</h3>
+                <p>User details will appear here for editing and removal controls.</p>
+              </div>
+              <form id="admin-user-edit-form" class="form-grid hidden">
+                <input id="admin-edit-user-id" name="uid" type="hidden" />
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-edit-name">Name</label>
+                    <input id="admin-edit-name" name="name" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-phone">Phone</label>
+                    <input id="admin-edit-phone" name="phone" type="tel" />
+                  </div>
+                </div>
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-edit-email">Email</label>
+                    <input id="admin-edit-email" name="email" type="email" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-role">Role</label>
+                    <input id="admin-edit-role" name="role" type="text" readonly />
+                  </div>
+                </div>
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="admin-edit-location-label">City / Area</label>
+                    <input id="admin-edit-location-label" name="locationLabel" type="text" placeholder="Pandharpur, Maharashtra" data-coordinates="#admin-edit-location" />
+                    <input id="admin-edit-location" name="location" type="hidden" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-location-source">Location Source</label>
+                    <input id="admin-edit-location-source" name="locationSource" type="text" placeholder="gps / hospital base / manual" />
+                    <div class="button-row">
+                      <button class="btn btn-ghost btn-sm" type="button" data-find-location data-target="#admin-edit-location-label" data-coordinates="#admin-edit-location">Find City</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-capture-location data-target="#admin-edit-location-label" data-coordinates="#admin-edit-location">Use Current GPS</button>
+                    </div>
+                  </div>
+                </div>
+
+                <section id="admin-edit-patient-fields" class="form-grid two hidden">
+                  <div class="form-group">
+                    <label for="admin-edit-age">Age</label>
+                    <input id="admin-edit-age" name="age" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-blood-group">Blood Group</label>
+                    <input id="admin-edit-blood-group" name="bloodGroup" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-emergency-contact">Emergency Contact</label>
+                    <input id="admin-edit-emergency-contact" name="emergencyContact" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-allergies">Allergies</label>
+                    <input id="admin-edit-allergies" name="allergies" type="text" />
+                  </div>
+                </section>
+
+                <section id="admin-edit-driver-fields" class="form-grid two hidden">
+                  <div class="form-group">
+                    <label for="admin-edit-ambulance-number">Ambulance Number</label>
+                    <input id="admin-edit-ambulance-number" name="ambulanceNumber" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-license-number">License Number</label>
+                    <input id="admin-edit-license-number" name="licenseNumber" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-driver-status">Driver Status</label>
+                    <select id="admin-edit-driver-status" name="status">
+                      <option value="available">Available</option>
+                      <option value="on_trip">On Trip</option>
+                      <option value="offline">Offline</option>
+                      <option value="emergency_mode">Emergency Mode</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-hospital-affiliation">Hospital Affiliation</label>
+                    <input id="admin-edit-hospital-affiliation" name="hospitalAffiliation" type="text" />
+                  </div>
+                </section>
+
+                <section id="admin-edit-hospital-fields" class="form-grid two hidden">
+                  <div class="form-group">
+                    <label for="admin-edit-address">Address</label>
+                    <input id="admin-edit-address" name="address" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-hospital-contact">Emergency Contact</label>
+                    <input id="admin-edit-hospital-contact" name="emergencyContactNumber" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-ambulance-count">Ambulances</label>
+                    <input id="admin-edit-ambulance-count" name="ambulanceCount" type="number" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-available-beds">Available Beds</label>
+                    <input id="admin-edit-available-beds" name="availableBeds" type="number" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-icu-beds">ICU Beds</label>
+                    <input id="admin-edit-icu-beds" name="icuBeds" type="number" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-edit-specialties">Specialties</label>
+                    <input id="admin-edit-specialties" name="specialties" type="text" placeholder="Cardiac, Trauma, Stroke" />
+                  </div>
+                </section>
+
+                <p class="field-hint" id="admin-credential-note"></p>
+                <div class="button-row">
+                  <button class="btn btn-primary" type="submit">Save Changes</button>
+                  <button class="btn btn-secondary" id="admin-send-reset-link" type="button">Send Reset Link</button>
+                  <button class="btn btn-danger" id="admin-delete-user" type="button">Delete Account</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <section class="content-section card map-card">
+            <div class="card-title-row">
+              <div>
+                <h3>User location map</h3>
+                <p class="muted-text">Review saved driver, patient, and hospital locations, then focus on any selected record.</p>
+              </div>
+            </div>
+            <div class="map-frame tall" id="admin-users-map"></div>
+          </section>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Admin Analytics</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script
+      defer
+      src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/admin-analytics.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Admin analytics</h1>
+              <p>Track SOS usage, dispatch outcomes, fleet workload, hospital capacity, and overall emergency network performance.</p>
+            </div>
+            <div class="button-row admin-toolbar">
+              <a class="btn btn-secondary" href="admin-dashboard.html">Overview</a>
+              <a class="btn btn-secondary" href="admin-users.html">Users</a>
+              <a class="btn btn-secondary" href="admin-rides.html">Ride Controls</a>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="admin-analytics-stats"></div>
+
+          <div class="panel-grid two">
+            <section class="card map-card">
+              <div class="card-title-row">
+                <div>
+                  <h3>Emergency hotspot map</h3>
+                  <p class="muted-text">Heat-style incident clustering built from patient pickup locations across all recorded emergencies.</p>
+                </div>
+              </div>
+              <div class="map-frame tall" id="analytics-hotspot-map"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Hotspot summary</h3>
+                  <p class="section-copy">See which areas currently show the highest emergency density.</p>
+                </div>
+              </div>
+              <div id="analytics-hotspots" class="analytics-stack"></div>
+            </section>
+          </div>
+
+          <div class="panel-grid two">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Dispatch mix</h3>
+                  <p class="section-copy">How the platform workload is split across booking modes and live priorities.</p>
+                </div>
+              </div>
+              <div id="analytics-dispatch-mix" class="analytics-stack"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Ride outcomes</h3>
+                  <p class="section-copy">Track closure quality, cancellations, and currently open transfers.</p>
+                </div>
+              </div>
+              <div id="analytics-outcomes" class="analytics-stack"></div>
+            </section>
+          </div>
+
+          <div class="panel-grid two content-section">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Response-time reports</h3>
+                  <p class="section-copy">Measure how quickly ambulances reach pickup points, how long verified transport takes, and how fast rides close overall.</p>
+                </div>
+              </div>
+              <div id="analytics-response-times" class="analytics-stack"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Dispatch resilience</h3>
+                  <p class="section-copy">Track backup-dispatch handoffs and location reliability across the fleet.</p>
+                </div>
+              </div>
+              <div id="analytics-resilience" class="analytics-stack"></div>
+            </section>
+          </div>
+
+          <div class="panel-grid two content-section">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Fleet utilization</h3>
+                  <p class="section-copy">See which drivers are carrying the most transfer load and who is currently available.</p>
+                </div>
+              </div>
+              <div id="analytics-fleet" class="analytics-stack"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Hospital capacity</h3>
+                  <p class="section-copy">Measure bed pressure, incoming load, and the impact of the auto-reserve timer.</p>
+                </div>
+              </div>
+              <div id="analytics-hospitals" class="analytics-stack"></div>
+            </section>
+          </div>
+
+          <section class="content-section card">
+            <div class="section-head">
+              <div>
+                <h3>Control room insights</h3>
+                <p class="section-copy">High-level observations generated from the current network state.</p>
+              </div>
+            </div>
+            <div id="analytics-insights" class="quick-link-grid"></div>
+          </section>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

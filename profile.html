@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Profile</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/profile.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container auth-shell">
+          <div class="card">
+            <div class="dashboard-header">
+              <div>
+                <h1>Profile</h1>
+                <p>Update your contact details, role-specific metadata, and operational preferences.</p>
+              </div>
+            </div>
+
+            <form id="profile-form" class="form-grid">
+              <div class="form-grid two">
+                <div class="form-group">
+                  <label for="profile-name">Name</label>
+                  <input id="profile-name" name="name" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="profile-phone">Phone</label>
+                  <input id="profile-phone" name="phone" type="tel" required />
+                </div>
+              </div>
+              <div class="form-grid two">
+                <div class="form-group">
+                  <label for="profile-email">Email</label>
+                  <input id="profile-email" name="email" type="email" required disabled />
+                </div>
+                <div class="form-group">
+                  <label for="profile-location-label">City / Area</label>
+                  <input id="profile-location-label" name="locationLabel" type="text" placeholder="Pandharpur, Maharashtra" data-coordinates="#profile-location" />
+                  <input id="profile-location" name="currentLocation" type="hidden" />
+                  <div class="button-row">
+                    <button class="btn btn-ghost btn-sm" id="profile-find-city" type="button">Find City</button>
+                    <button class="btn btn-ghost btn-sm" id="profile-use-gps" type="button">Use Current GPS</button>
+                  </div>
+                </div>
+              </div>
+
+              <section id="profile-patient-fields" class="form-grid hidden">
+                <div class="form-grid three">
+                  <div class="form-group">
+                    <label for="profile-age">Age</label>
+                    <input id="profile-age" name="age" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-blood-group">Blood Group</label>
+                    <input id="profile-blood-group" name="bloodGroup" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-emergency-contact">Emergency Contact</label>
+                    <input id="profile-emergency-contact" name="emergencyContact" type="tel" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="profile-family-contacts">Family Alert Numbers</label>
+                  <input id="profile-family-contacts" name="familyContacts" type="text" placeholder="+91 98XXXXXXXX, +91 97XXXXXXXX" />
+                </div>
+                <div class="form-group">
+                  <label for="profile-allergies">Allergies</label>
+                  <textarea id="profile-allergies" name="allergies"></textarea>
+                </div>
+              </section>
+
+              <section id="profile-driver-fields" class="form-grid hidden">
+                <div class="form-grid three">
+                  <div class="form-group">
+                    <label for="profile-ambulance-number">Ambulance Number</label>
+                    <input id="profile-ambulance-number" name="ambulanceNumber" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-license-number">License Number</label>
+                    <input id="profile-license-number" name="licenseNumber" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-driver-status">Status</label>
+                    <select id="profile-driver-status" name="status">
+                      <option value="available">Available</option>
+                      <option value="on_trip">On Trip</option>
+                      <option value="offline">Offline</option>
+                      <option value="emergency_mode">Emergency Mode</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="profile-hospital-affiliation">Hospital Affiliation</label>
+                  <input id="profile-hospital-affiliation" name="hospitalAffiliation" type="text" />
+                </div>
+              </section>
+
+              <section id="profile-hospital-fields" class="form-grid hidden">
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="profile-address">Address</label>
+                    <input id="profile-address" name="address" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-hospital-contact">Emergency Contact Number</label>
+                    <input id="profile-hospital-contact" name="emergencyContactNumber" type="tel" />
+                  </div>
+                </div>
+                <div class="form-grid three">
+                  <div class="form-group">
+                    <label for="profile-ambulance-count">Number of Ambulances</label>
+                    <input id="profile-ambulance-count" name="ambulanceCount" type="number" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-available-beds">Available Beds</label>
+                    <input id="profile-available-beds" name="availableBeds" type="number" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-icu-beds">ICU Beds</label>
+                    <input id="profile-icu-beds" name="icuBeds" type="number" min="0" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="profile-hospital-specialties">Specialties</label>
+                  <input id="profile-hospital-specialties" name="specialties" type="text" placeholder="Cardiac, Trauma, Stroke" />
+                </div>
+              </section>
+
+              <button class="btn btn-primary" type="submit">Save Profile</button>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>

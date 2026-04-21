@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track2Save | Book Ambulance</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/track2save-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="assets/js/pages/book-ambulance.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" data-site-header></header>
+      <main class="page-main">
+        <section class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Book an ambulance</h1>
+              <p>Confirm the dispatch, capture your live location, auto-assign the nearest driver, and start live tracking immediately.</p>
+            </div>
+          </div>
+
+          <div class="panel-grid two">
+            <section class="card card-danger">
+              <span class="eyebrow">Emergency flow</span>
+              <h2>One-tap dispatch with smart routing</h2>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <span class="timeline-badge tone-danger">Step 1</span>
+                  <div class="timeline-copy">Patient confirms emergency booking.</div>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-badge tone-info">Step 2</span>
+                  <div class="timeline-copy">Current patient location is captured and matched to the nearest available driver.</div>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-badge tone-warning">Step 3</span>
+                  <div class="timeline-copy">Driver auto-accepts, hospital gets notified, and live tracking begins.</div>
+                </div>
+              </div>
+              <div class="form-group app-note">
+                <label for="booking-emergency-type">Emergency Type</label>
+                <select id="booking-emergency-type" name="emergencyType">
+                  <option value="general">General Emergency</option>
+                  <option value="cardiac">Cardiac</option>
+                  <option value="trauma">Trauma / Accident</option>
+                  <option value="stroke">Stroke / Neuro</option>
+                  <option value="respiratory">Respiratory</option>
+                  <option value="pediatric">Pediatric</option>
+                  <option value="maternity">Maternity</option>
+                </select>
+                <p class="field-hint">This helps the system pick a better hospital based on specialty and ICU readiness.</p>
+              </div>
+              <div class="button-row app-note">
+                <button class="btn btn-danger" id="book-ambulance-button" type="button">Book Ambulance Now</button>
+                <button class="btn btn-secondary" id="capture-patient-location" type="button">Use Current GPS</button>
+              </div>
+              <div id="booking-location-status" class="content-flow app-note"></div>
+              <div class="tracking-id-box hidden" id="booking-tracking-box">
+                <span>Emergency Tracking ID</span>
+                <strong id="booking-tracking-id">00000</strong>
+              </div>
+            </section>
+
+            <section class="card map-card">
+              <div class="card-title-row">
+                <div>
+                  <h3>Dispatch map</h3>
+                  <p class="muted-text">Your pickup point, the assigned ambulance, and the live route appear here after booking. Tap the map to fine-tune the pickup location.</p>
+                </div>
+              </div>
+              <div class="map-frame tall" id="booking-map"></div>
+              <p class="field-hint app-note">For best accuracy, allow GPS access and then tap the map if you need to correct the pin.</p>
+            </section>
+          </div>
+
+          <div class="panel-grid two content-section">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Patient details form</h3>
+                  <p class="section-copy">Share the vital details the hospital should see before arrival.</p>
+                </div>
+              </div>
+              <form id="patient-details-form" class="form-grid hidden">
+                <div class="form-grid two">
+                  <div class="form-group">
+                    <label for="patient-detail-age">Age</label>
+                    <input id="patient-detail-age" name="age" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="patient-detail-blood">Blood Group</label>
+                    <input id="patient-detail-blood" name="bloodGroup" type="text" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="patient-detail-condition">Condition / Complaint</label>
+                  <input id="patient-detail-condition" name="condition" type="text" placeholder="Chest pain, accident, breathing difficulty..." />
+                </div>
+                <div class="form-group">
+                  <label for="patient-detail-notes">Additional Notes</label>
+                  <textarea id="patient-detail-notes" name="notes" placeholder="Allergies, support needs, companion details, etc."></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Send Details to Hospital</button>
+              </form>
+              <div id="patient-details-placeholder" class="empty-state">
+                <h3>No active booking yet</h3>
+                <p>Book an ambulance first, then complete the clinical details form for faster triage.</p>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Dispatch summary</h3>
+                  <p class="section-copy">Nearest driver, hospital destination, ETA, and shareable tracking information.</p>
+                </div>
+              </div>
+              <div id="booking-summary" class="content-flow"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer data-site-footer></footer>
+    </div>
+  </body>
+</html>
